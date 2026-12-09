@@ -1,0 +1,26 @@
+/* Estilos propios: van antes de Tailwind para conservar el orden que tenían con el CDN. */
+.animate-fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.animate-fade-in.visible { opacity: 1; transform: translateY(0); }
+.pulse-ring { animation: pulse 2s infinite; }
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.hero-pattern { background-image: radial-gradient(circle at 10px 10px, #e4e2e1 1px, transparent 0); background-size: 40px 40px; }
+.whatsapp-ping {
+  position: absolute; inset: 0; border-radius: 50%;
+  background-color: #25D366;
+  animation: whatsappPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  z-index: -1;
+}
+@keyframes whatsappPing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

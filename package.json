@@ -1,0 +1,12 @@
+{
+  "name": "gasfiteria-abanto",
+  "private": true,
+  "description": "Sitio estático. El CSS compilado se versiona en assets/; Vercel no necesita compilar nada.",
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i src/estilos.css -o assets/estilos.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "0.5.10",
+    "tailwindcss": "3.4.17"
+  }
+}
