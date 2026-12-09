@@ -73,28 +73,28 @@ module.exports = {
       },
       "fontFamily": {
         "label-bold": [
-          "Montserrat"
+          "Montserrat", "sans-serif"
         ],
         "body-md": [
-          "Open Sans"
+          "Open Sans", "sans-serif"
         ],
         "headline-lg": [
-          "Montserrat"
+          "Montserrat", "sans-serif"
         ],
         "headline-xl": [
-          "Montserrat"
+          "Montserrat", "sans-serif"
         ],
         "label-sm": [
-          "Open Sans"
+          "Open Sans", "sans-serif"
         ],
         "body-lg": [
-          "Open Sans"
+          "Open Sans", "sans-serif"
         ],
         "headline-lg-mobile": [
-          "Montserrat"
+          "Montserrat", "sans-serif"
         ],
         "headline-md": [
-          "Montserrat"
+          "Montserrat", "sans-serif"
         ]
       },
       "fontSize": {

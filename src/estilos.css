@@ -1,3 +1,14 @@
+/* Fuentes alojadas en el propio sitio. Las rutas son relativas a assets/estilos.css. */
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/montserrat-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(fonts/open-sans-latin-wght-normal.woff2) format('woff2'); }
+/* Íconos: subconjunto de 29. Si agregas uno nuevo hay que regenerar este archivo (ver CAMBIOS-SEO.md). */
+@font-face { font-family: 'Material Symbols Outlined'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/material-symbols-subset.woff2) format('woff2'); }
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1;
+  letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr;
+  -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
+}
+
 /* Estilos propios: van antes de Tailwind para conservar el orden que tenían con el CDN. */
 .animate-fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
 .animate-fade-in.visible { opacity: 1; transform: translateY(0); }
