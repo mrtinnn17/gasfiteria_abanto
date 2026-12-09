@@ -1,0 +1,12 @@
+# Archivos internos: no se publican en el sitio.
+DESIGN.md
+CAMBIOS-SEO.md
+screen.png
+
+# Herramientas y fuentes de compilación (el CSS ya viene compilado en assets/).
+node_modules
+package.json
+package-lock.json
+tailwind.config.js
+/src
+/scripts
