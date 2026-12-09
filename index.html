@@ -187,9 +187,20 @@
       <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">call</span>
       Llamar Ahora – 24/7
     </a>
-    <button class="md:hidden text-primary p-2">
+    <button id="boton-menu" type="button" class="md:hidden text-primary p-2" aria-label="Abrir menú" aria-controls="menu-movil" aria-expanded="false">
       <span class="material-symbols-outlined">menu</span>
     </button>
+  </div>
+  <div id="menu-movil" class="hidden md:hidden border-t border-outline-variant bg-surface px-margin-mobile py-4">
+    <a class="block py-3 text-on-surface-variant" href="#inicio">Inicio</a>
+    <a class="block py-3 text-on-surface-variant" href="#servicios">Servicios</a>
+    <a class="block py-3 text-on-surface-variant" href="#como-funciona">Cómo Funciona</a>
+    <a class="block py-3 text-on-surface-variant" href="#testimonios">Testimonios</a>
+    <a class="block py-3 text-on-surface-variant" href="#contacto">Contacto</a>
+    <a class="mt-2 flex justify-center items-center gap-2 bg-emergency-red text-white px-6 py-3 rounded-full font-label-bold text-label-bold" href="tel:+56964374562">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">call</span>
+      Llamar Ahora – 24/7
+    </a>
   </div>
 </nav>
 
@@ -615,22 +626,22 @@
   <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="text-center mb-12 animate-fade-in visible">
       <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">¿Prefiere que lo contactemos?</h2>
-      <p class="font-body-md text-body-md text-on-surface-variant">Déjenos sus datos y un técnico lo llamará en menos de 30 minutos.</p>
+      <p class="font-body-md text-body-md text-on-surface-variant">Envíenos sus datos por WhatsApp y un técnico lo llamará en menos de 30 minutos.</p>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
       <div class="bg-white p-8 rounded-2xl shadow-sm border border-outline-variant">
-        <form class="space-y-4">
+        <form id="formulario-contacto" class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Nombre completo *</label>
-            <input class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary" required type="text">
+            <label class="block text-sm font-medium text-on-surface-variant mb-1" for="nombre">Nombre completo *</label>
+            <input class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary" id="nombre" name="nombre" autocomplete="name" required type="text">
           </div>
           <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Teléfono *</label>
-            <input class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary" placeholder="+56 9 XXXX XXXX" required type="tel">
+            <label class="block text-sm font-medium text-on-surface-variant mb-1" for="telefono">Teléfono *</label>
+            <input class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary" id="telefono" name="telefono" autocomplete="tel" placeholder="+56 9 XXXX XXXX" required type="tel">
           </div>
           <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Tipo de servicio</label>
-            <select class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary">
+            <label class="block text-sm font-medium text-on-surface-variant mb-1" for="servicio">Tipo de servicio</label>
+            <select class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary" id="servicio" name="servicio">
               <option>Destape</option>
               <option>Filtración o Fuga</option>
               <option>Calefont</option>
@@ -640,11 +651,11 @@
             </select>
           </div>
           <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Descripción del problema</label>
-            <textarea class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary" rows="3"></textarea>
+            <label class="block text-sm font-medium text-on-surface-variant mb-1" for="descripcion">Descripción del problema</label>
+            <textarea class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary" id="descripcion" name="descripcion" rows="3"></textarea>
           </div>
           <button class="w-full bg-[#1A3A5C] hover:bg-primary text-white font-label-bold py-4 rounded-xl transition-colors shadow-lg flex items-center justify-center gap-2" type="submit">
-            Enviar solicitud <span class="material-symbols-outlined">arrow_forward</span>
+            Enviar por WhatsApp <span class="material-symbols-outlined">arrow_forward</span>
           </button>
         </form>
       </div>
@@ -837,6 +848,33 @@
       });
       counterObserver.observe(statsSection);
     }
+
+    // Menú en celular
+    const botonMenu = document.getElementById('boton-menu');
+    const menuMovil = document.getElementById('menu-movil');
+    const mostrarMenu = (abierto) => {
+      menuMovil.classList.toggle('hidden', !abierto);
+      botonMenu.setAttribute('aria-expanded', abierto);
+      botonMenu.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+      botonMenu.querySelector('span').textContent = abierto ? 'close' : 'menu';
+    };
+    botonMenu.addEventListener('click', () => mostrarMenu(menuMovil.classList.contains('hidden')));
+    menuMovil.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mostrarMenu(false)));
+
+    // El formulario abre WhatsApp con los datos ya escritos
+    document.getElementById('formulario-contacto').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const datos = new FormData(e.target);
+      const lineas = [
+        'Hola S&M Gasfitería, quiero que me contacten.',
+        'Nombre: ' + datos.get('nombre').trim(),
+        'Teléfono: ' + datos.get('telefono').trim(),
+        'Servicio: ' + datos.get('servicio')
+      ];
+      const descripcion = datos.get('descripcion').trim();
+      if (descripcion) lineas.push('Problema: ' + descripcion);
+      window.open('https://wa.me/56964374562?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
+    });
   });
 </script>
 <script type="application/ld+json">
