@@ -35,3 +35,11 @@ details > summary::-webkit-details-marker { display: none; }
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* La barra superior es fija: al saltar a una sección no debe taparla. */
+html { scroll-padding-top: 7.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
