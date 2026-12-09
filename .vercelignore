@@ -10,3 +10,11 @@ package-lock.json
 tailwind.config.js
 /src
 /scripts
+
+# Respaldos, secretos y configuración local.
+*.zip
+*.log
+respaldo*
+.env*
+.claude
+.gitignore
